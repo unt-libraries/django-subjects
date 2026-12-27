@@ -6,6 +6,28 @@ import os
 
 
 @pytest.mark.django_db
+class TestMaintenanceMessage:
+    @pytest.mark.parametrize('page', ['main_browse', 'search_subjects', 'login'])
+    def test_message_above_tabs(self, client, settings, page):
+        settings.MAINTENANCE_MSG = 'Browse & search temporarily <limited>'
+        response = client.get(reverse(page))
+        message = b'Browse &amp; search temporarily &lt;limited&gt;'
+        assert response.content.count(message) == 1
+        assert response.content.index(message) < response.content.index(b'<h3 class="Tab">')
+
+    def test_message_on_admin_page(self, admin_client, settings):
+        settings.MAINTENANCE_MSG = 'Please save your work.'
+        response = admin_client.get(reverse('admin_main_add'))
+        assert b'Please save your work.' in response.content
+
+    def test_no_banner_by_default_or_for_blank_message(self, client, settings):
+        url = reverse('main_browse')
+        assert b'maintenance-message' not in client.get(url).content
+        settings.MAINTENANCE_MSG = '  '
+        assert b'maintenance-message' not in client.get(url).content
+
+
+@pytest.mark.django_db
 class TestViewallSubjects:
     def test_viewall_subjects(self, client):
         sub_1 = factories.SubjectFactory.create(name='sub-1', parent=0, lft=1, rght=4)

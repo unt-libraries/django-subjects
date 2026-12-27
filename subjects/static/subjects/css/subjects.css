@@ -1,4 +1,14 @@
 body{font-family:Arial, Helvetica, sans-serif;}
+        .maintenance-message {
+            margin-bottom: 1.25em;
+            padding: .75em 1em;
+            background: #fff3cd;
+            border-left: .3em solid #956400;
+            color: #433306;
+            font-weight: bold;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
         form {display: inline;}
         a {text-decoration:none;}
         a:link {color:#000000}
