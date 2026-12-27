@@ -50,6 +50,17 @@ To install this app into your own Django project,
         $ manage.py migrate
 
 
+Maintenance notices
+-------------------
+
+To show a notice above the tabs on every Subjects page, including the
+administration pages, set `MAINTENANCE_MSG` in your Django settings.
+
+    MAINTENANCE_MSG = "Catalog updates will pause on Sunday from 10 to 11 a.m."
+
+The notice is plain text. Remove the setting or leave it empty to hide the notice.
+
+
 Developing
 ----------
 
